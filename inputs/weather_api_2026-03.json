@@ -1,0 +1,9 @@
+{
+  "source": "practice weather API /daily",
+  "fetched_url": "http://127.0.0.1:8001/daily?start=2026-03-01&end=2026-03-03",
+  "days": [
+    {"date": "2026-03-01", "precip_mm": 4.0, "units": "mm", "summary": "Steady rain"},
+    {"date": "2026-03-02", "precip_mm": 0.0, "units": "mm", "summary": "Dry and bright"},
+    {"date": "2026-03-03", "precip_mm": 4.1, "units": "mm", "summary": "Showers that won't stop"}
+  ]
+}
