@@ -22,4 +22,4 @@ python load_weather.py
 docker compose exec db psql -U de -d bikes -f /sql/trace.sql
 ```
 
-Start again from an empty database: `docker compose down -v`, then `docker compose up -d --wait`.
+**Run the loader once per fresh database.** This loader does not yet stop a second run, so running it twice adds every row again (you will fix that in a later lesson). If you ran it twice, or a run crashed half-way, start again from an empty database: `docker compose down -v`, then `docker compose up -d --wait`.

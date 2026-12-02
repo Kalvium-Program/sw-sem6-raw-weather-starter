@@ -1,9 +1,15 @@
-\echo '== Rows per source and run =='
-SELECT 'weather_csv' AS source, source_file, run_id, count(*) AS rows
-FROM raw.weather_csv GROUP BY source_file, run_id
+\echo '== Did every row in each file land? (file rows vs loaded rows) =='
+SELECT r.run_id, r.file_rows,
+       (SELECT count(*) FROM raw.weather_csv x WHERE x.run_id = r.run_id)
+     + (SELECT count(*) FROM raw.weather_api x WHERE x.run_id = r.run_id) AS loaded_rows
+FROM raw.load_runs r ORDER BY r.run_id;
+
+\echo '== Rows per source, file and run =='
+SELECT 'weather_csv' AS source, source_file, left(source_sha256, 12) AS sha256_start, run_id, count(*) AS rows
+FROM raw.weather_csv GROUP BY source_file, source_sha256, run_id
 UNION ALL
-SELECT 'weather_api', source_file, run_id, count(*)
-FROM raw.weather_api GROUP BY source_file, run_id
+SELECT 'weather_api', source_file, left(source_sha256, 12), run_id, count(*)
+FROM raw.weather_api GROUP BY source_file, source_sha256, run_id
 ORDER BY source;
 
 \echo '== Trace 3 March in both sources =='

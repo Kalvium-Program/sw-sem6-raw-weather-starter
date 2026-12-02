@@ -3,6 +3,7 @@ CREATE SCHEMA IF NOT EXISTS raw;
 CREATE TABLE raw.load_runs (
     run_id     text PRIMARY KEY,
     loader     text NOT NULL,
+    file_rows  integer,          -- records in the input file, set by finish_run()
     started_at timestamptz NOT NULL DEFAULT now()
 );
 
